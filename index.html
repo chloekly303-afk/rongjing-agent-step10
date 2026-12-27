@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>融境智航 · 全球跨境 OPC 智能决策与执行平台 · Step 10 作品展示</title>
+<meta name="description" content="融境智航 · 全球跨境 OPC 智能决策与执行平台。五 Agent 协作、可审计证据、人工审批与商业记忆；Step 10 新增 v3 重扫、多国 PK、动态沙盘、拓扑回放、五维雷达与首单执行档案包。">
+<style>
+@font-face{font-family:'Noto Serif SC';src:url('site-fonts/noto-serif-sc-display-subset.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url('site-fonts/noto-sans-sc-ui-subset.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('site-fonts/instrument-serif-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Manrope';src:url('site-fonts/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('site-fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--dark:#071811;--dark2:#0b2a21;--cream:#f8f1e4;--cream2:#fbf6eb;--ink:#17251e;--muted:#5e6b63;--gold:#e5a04a;--gold2:#f0cc88;--green:#5cc79a;--line:rgba(242,234,217,.13);--line2:rgba(23,37,30,.12)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dark);color:#f2ead9;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.serif{font-family:'Noto Serif SC',Georgia,serif}
+/* top */
+.top{position:sticky;top:0;z-index:20;background:rgba(7,24,17,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,var(--gold),#f4c474);color:#17251e;display:grid;place-items:center;font-family:'Instrument Serif',serif;font-size:18px;font-weight:700;flex:none}
+.brand b{font-family:'Noto Serif SC',serif;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.brand small{display:block;font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.12em;color:rgba(242,234,217,.42);margin-top:2px;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{text-decoration:none;font-size:11px;padding:6px 10px;border-radius:999px;color:rgba(242,234,217,.72);border:1px solid transparent}
+.nav a:hover{border-color:rgba(229,160,74,.35);color:var(--gold2)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:58px 0 46px;background:radial-gradient(700px 460px at 92% 0%,rgba(229,160,74,.15),transparent 68%),radial-gradient(600px 500px at 0% 100%,rgba(92,199,154,.09),transparent 72%),var(--dark)}
+.hero:before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(229,160,74,.13);right:-120px;top:-150px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center;position:relative;z-index:2}
+.hero h1{font-family:'Noto Serif SC',serif;font-size:66px;line-height:1.08;margin:12px 0 0;letter-spacing:.02em;color:#fbf3e2}
+.hero h1 span{color:var(--gold)}
+.hero .sub{font-family:'Noto Serif SC',serif;font-size:25px;line-height:1.45;color:#f6efdf;font-weight:600;margin-top:12px}
+.hero .rule{width:58px;height:3px;background:var(--gold);margin:20px 0 14px}
+.hero .tag{font-family:'Noto Serif SC',serif;font-size:15px;line-height:1.85;color:rgba(242,234,217,.7)}
+.hero .tag b{color:var(--gold2);font-weight:600}
+.hero .en{font-family:'Manrope',sans-serif;font-size:8.5px;letter-spacing:.15em;color:rgba(242,234,217,.42);margin-top:18px;line-height:1.7}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:600;border:1px solid rgba(242,234,217,.18);color:#f2ead9;background:rgba(242,234,217,.04);transition:.16s}
+.btn:hover{border-color:rgba(229,160,74,.55);background:rgba(229,160,74,.1)}
+.btn.primary{background:linear-gradient(135deg,var(--gold),#f4c474);color:#18281f;border-color:transparent;font-weight:800}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;display:block;border-radius:16px;border:1px solid rgba(229,160,74,.3);box-shadow:0 28px 68px rgba(0,0,0,.48)}
+.hero-visual .cap{font-family:'IBM Plex Mono',monospace;font-size:8px;color:rgba(242,234,217,.42);margin-top:9px;letter-spacing:.04em}
+.hero-visual .cap b{color:var(--gold2);font-weight:500}
+/* stats */
+.stats{padding:0 0 38px;background:var(--dark)}
+.stats .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.stat{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:rgba(5,21,16,.42)}
+.stat .n{font-family:'Instrument Serif','Noto Serif SC',serif;font-size:30px;line-height:1;color:var(--gold2)}
+.stat .n small{font-family:'Noto Sans SC',sans-serif;font-size:9px;color:rgba(242,234,217,.45);margin-left:2px}
+.stat .l{font-size:9.5px;color:rgba(242,234,217,.58);margin-top:6px;line-height:1.5}
+/* sections */
+.sec{padding:52px 0;scroll-margin-top:70px}
+.sec.cream{background:var(--cream);color:var(--ink)}
+.sec.cream2{background:linear-gradient(135deg,#fbf6eb,#f5ecdc);color:var(--ink)}
+.sec .kicker{color:var(--gold)}
+.cream .kicker,.cream2 .kicker{color:#9a6828}
+.h2{font-family:'Noto Serif SC',serif;font-size:33px;line-height:1.32;font-weight:700;margin:8px 0 8px;letter-spacing:-.01em}
+.h2 em{font-style:normal;color:#b8782e}
+.cream .h2 em,.cream2 .h2 em{color:#b8782e}
+.lead{font-size:13px;line-height:1.75;color:rgba(242,234,217,.62);max-width:820px}
+.cream .lead,.cream2 .lead{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 17px;background:rgba(5,21,16,.38)}
+.cream .card,.cream2 .card{border-color:var(--line2);background:rgba(255,255,255,.42)}
+.card h3{font-family:'Noto Serif SC',serif;font-size:17px;margin:0 0 6px;font-weight:700}
+.card p{margin:0;font-size:11.5px;line-height:1.72;color:rgba(242,234,217,.64)}
+.cream .card p,.cream2 .card p{color:var(--muted)}
+.card .num{font-family:'IBM Plex Mono',monospace;font-size:9px;color:#b8782e;margin-bottom:7px;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.chip{font-size:9px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:rgba(242,234,217,.7)}
+.cream .chip,.cream2 .chip{border-color:var(--line2);color:#5a685f}
+/* intro */
+.intro{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;margin-top:20px}
+.quote{border-radius:16px;background:var(--dark2);color:#f4ecdd;padding:22px 24px;border:1px solid rgba(229,160,74,.22);box-shadow:0 16px 30px rgba(28,38,28,.14)}
+.quote .qm{font-family:'Instrument Serif',serif;font-size:62px;line-height:.7;color:var(--gold);}
+.quote .qt{font-family:'Noto Serif SC',serif;font-size:17px;line-height:1.9;font-weight:500;margin-top:8px}
+.quote .qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.quote .qmeta span{font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:rgba(244,236,221,.5);border:1px solid rgba(244,236,221,.14);border-radius:999px;padding:3px 7px}
+.pain{border:1px solid var(--line2);background:rgba(255,255,255,.45);border-radius:12px;padding:11px 14px;margin-top:8px;display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:center}
+.pain b{font-family:'Noto Serif SC',serif;font-size:14px;color:#1d3b2d}
+.pain small{display:block;font-family:'IBM Plex Mono',monospace;font-size:6.5px;color:#9a6828;margin-top:2px}
+.pain p{margin:0;font-size:11px;line-height:1.65;color:var(--muted)}
+.pain p b{font-family:inherit;font-size:11px;color:#1f4535}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#fff;box-shadow:0 12px 28px rgba(28,38,28,.14)}
+.cream .shot,.cream2 .shot{border-color:var(--line2);box-shadow:0 12px 28px rgba(28,38,28,.14)}
+.shot img{display:block;width:100%;height:auto}
+.shot .sc{padding:9px 12px;background:rgba(255,255,255,.55);font-size:10px;line-height:1.55;color:#5d6b61}
+.shot .sc b{font-family:'Noto Serif SC',serif;font-size:12px;color:#1d3b2d}
+/* preview strip */
+.previews{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+.previews a{display:block;text-decoration:none;border-radius:8px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 8px 18px rgba(28,38,28,.12);background:#fff}
+.previews img{display:block;width:100%;height:auto}
+.previews a:hover{transform:translateY(-2px);transition:.15s}
+/* proof */
+.proof{display:grid;grid-template-columns:1.04fr .96fr;gap:30px;align-items:start;margin-top:20px}
+.big{font-family:'Instrument Serif','Noto Serif SC',serif;font-size:58px;line-height:1;color:var(--gold2)}
+.big small{font-family:'Noto Sans SC',sans-serif;font-size:14px;color:rgba(242,234,217,.5)}
+.vrow{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding:8px 0;font-size:11px;color:rgba(242,234,217,.7)}
+.vrow b{font-family:'IBM Plex Mono',monospace;color:var(--gold2);font-weight:500;white-space:nowrap}
+.notrun{border:1px solid rgba(214,111,101,.32);background:rgba(214,111,101,.08);border-radius:11px;padding:10px 12px;font-size:10px;line-height:1.7;color:rgba(255,196,184,.85);margin-top:12px}
+.notrun b{color:#ffb4a8}
+/* links */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.link{display:block;text-decoration:none;border:1px solid var(--line2);border-radius:12px;padding:13px 14px;background:rgba(255,255,255,.42)}
+.link b{display:block;font-family:'Noto Serif SC',serif;font-size:14px;color:#1d3b2d;margin-bottom:3px}
+.link span{font-size:9.5px;color:var(--muted);line-height:1.5}
+.link:hover{border-color:rgba(184,120,46,.45);background:rgba(229,160,74,.09)}
+/* footer */
+.foot{padding:28px 0 34px;background:#05140e;border-top:1px solid var(--line);color:rgba(242,234,217,.45)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
+.foot b{font-family:'Noto Serif SC',serif;color:#f0cc88;font-weight:600;font-size:13px}
+.foot p{margin:5px 0 0;font-size:10px;line-height:1.7}
+.foot .note{max-width:720px}
+.toplink{font-family:'IBM Plex Mono',monospace;font-size:9px;text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:rgba(242,234,217,.72)}
+/* responsive */
+@media(max-width:980px){.hero .wrap,.intro,.proof{grid-template-columns:1fr}.stats .wrap{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.links{grid-template-columns:1fr}.hero h1{font-size:52px}.previews{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.wrap{padding:0 16px}.top .wrap{height:58px;gap:8px}.brand small{display:none}.brand b{font-size:12px}.nav a{padding:5px 7px;font-size:9.5px}.hero{padding:34px 0 30px}.hero .wrap{gap:24px}.hero h1{font-size:42px}.hero .sub{font-size:20px}.stats .wrap{grid-template-columns:repeat(2,1fr)}.grid3,.grid4,.gallery{grid-template-columns:1fr}.h2{font-size:26px}.previews{grid-template-columns:repeat(3,1fr)}.pain{grid-template-columns:1fr;gap:3px}.sec{padding:38px 0}.big{font-size:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.gallery.three{grid-template-columns:repeat(3,1fr)}
+.boardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.boardgrid a{display:block;text-decoration:none;border:1px solid rgba(242,234,217,.14);border-radius:12px;overflow:hidden;background:rgba(5,21,16,.4)}
+.boardgrid img{display:block;width:100%;height:auto}
+.boardgrid .bc{padding:9px 11px;font-size:10px;line-height:1.55;color:rgba(242,234,217,.6);font-family:'IBM Plex Mono',monospace;letter-spacing:.02em}
+.previews.four{grid-template-columns:repeat(4,1fr)}
+.newbadge{display:inline-flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.06em;color:#85581e;border:1px solid rgba(133,88,30,.35);border-radius:999px;padding:3px 8px;background:rgba(229,160,74,.12);vertical-align:middle}
+@media(max-width:980px){.gallery.three,.boardgrid{grid-template-columns:repeat(2,1fr)}.previews.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.gallery.three,.boardgrid{grid-template-columns:1fr}.previews.four{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="badge">01</span><span><b>融境智航</b><small>GLOBAL CROSS-BORDER OPC PLATFORM</small></span></a>
+    <nav class="nav">
+      <a href="#work">作品介绍</a><a href="#loops">四条闭环</a><a href="#innovation">Step 10 创新</a><a href="#pages">实机</a><a href="#demo">展板与演示</a><a href="#proof">验收边界</a>
+      <a class="btn" id="repoLink" style="padding:6px 11px" href="https://github.com/chloekly303-afk/rongjing-agent-step10" hidden>GitHub 仓库 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">STEP 10 · 2026.12 · 作品展示 · 从可审计，到可推演、可交付</div>
+      <h1>融境<span>智航</span></h1>
+      <div class="sub">全球跨境 OPC<br>智能决策与执行平台</div>
+      <div class="rule"></div>
+      <div class="tag"><b>让判断有证据，让放行有门禁。</b><br>让首单可推演、可回放、可交付。</div>
+      <div class="btns">
+        <a class="btn primary" href="media/融境智航_Step10_作品演示.pdf">打开 14 页作品演示 PDF →</a>
+        <a class="btn" href="#innovation">查看 Step 10 核心创新</a>
+        <a class="btn" href="https://github.com/chloekly303-afk/rongjing-agent-step10/releases/latest">下载完整发布包</a>
+      </div>
+      <div class="en">FIVE AGENTS · ONE AUDITABLE LEDGER · DECISION → STRESS → RESCAN → REPLAY → BUNDLE</div>
+    </div>
+    <div class="hero-visual">
+      <img src="screenshots/78-step10-workbench-topology.png" alt="融境智航 Step 10 协同工作台：全球指挥中心、7 个指标、5 Agent 节点与协作拓扑入口">
+      <div class="cap"><b>01 / 协同工作台</b> · 全球指挥中心 · 7 个经营指标 · 5 Agent 节点 · 本轮 33 事件</div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n">5<small>个</small></div><div class="l">Agent · 职责边界清晰</div></div>
+    <div class="stat"><div class="n">7<small>次</small></div><div class="l">真实任务 · RunTrace 可读</div></div>
+    <div class="stat"><div class="n">33<small>条</small></div><div class="l">B 场景 SSE 事件 · 10 工具 / 1 驳回 / 2 轮复核</div></div>
+    <div class="stat"><div class="n">18<small>%</small></div><div class="l">净利底线 · 情景跌破触发 low_margin_quote 预警</div></div>
+    <div class="stat"><div class="n">65<small>+42</small></div><div class="l">Step 10 后端 / 浏览器验收全通过</div></div>
+    <div class="stat"><div class="n">12<small>PASS</small></div><div class="l">统一验收 · 849 项检查 · 0 FAIL / 0 NOT RUN</div></div>
+  </div>
+</section>
+
+<section class="sec cream2" id="work">
+  <div class="wrap">
+    <div class="kicker">THE WORK / 作品介绍</div>
+    <h2 class="h2">不是让 AI 替你冒险，<br>是让每一步判断<em>有出处、有阻力、有留痕</em></h2>
+    <div class="intro">
+      <div class="quote">
+        <div class="qm">“</div>
+        <div class="qt">融境智航 · 全球跨境 OPC 智能决策与执行平台。五个 Agent 协作完成市场洞察、跨文化本地化、合规复核、阶梯报价与记忆复盘；以证据链解释判断、以人工审批把关放行。Step 10 把这条链路再向前推一步：先比较市场，再压测利润；改一句文案，就真实重扫；每一步协作，都可以回放；每一次运行，都可导出首单执行档案。</div>
+        <div class="qmeta"><span>FIVE AGENTS</span><span>EVIDENCE-LINKED</span><span>HUMAN-APPROVED</span><span>STRESS-TESTED</span><span>REPLAYABLE</span></div>
+      </div>
+      <div>
+        <div class="pain"><div><b>决策拍脑袋</b><small>DECISION</small></div><p>市场只靠感觉、利润只算货值。→ <b>多国首单 PK + 动态沙盘</b>：同一件货横向比较，再把 FX、运费、成本、账期放进压力场。</p></div>
+        <div class="pain"><div><b>合规总在最后返工</b><small>COMPLIANCE</small></div><p>人工改完 Hero / CTA 就以为结束。→ <b>v3 实时重扫</b>：规则、平台红线、必填披露逐项重查；通过也只写“仍须人工审批”。</p></div>
+        <div class="pain"><div><b>交付留不住、说不清</b><small>DELIVERABLE</small></div><p>运行结束只剩截图与聊天记录。→ <b>首单执行档案 ZIP</b>：产物 + 证据 + 审批审计 + README；刷新 / 重启后仍可下载。</p></div>
+        <div class="pain" style="display:block"><p style="font-size:10.5px"><b>Step 9 → Step 10：</b>保留证据 / 协作 / 风险审批 / 商业记忆四条闭环与五页工作台；修掉 7 个审查缺陷，新增 v3 重扫、多国 PK、动态沙盘、拓扑回放、五维雷达、核验槽位与执行档案包。全量验收 12 PASS / 849 项检查。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="loops">
+  <div class="wrap">
+    <div class="kicker">THE FOUR LOOPS / 四条闭环</div>
+    <h2 class="h2">不是多几个面板，<br>是让判断<em style="color:#f0cc88">有据、有门禁、有记忆</em></h2>
+    <div class="grid4">
+      <div class="card"><div class="num">01 / EVIDENCE</div><h3>证据闭环</h3><p>24 条离线证据（全部 <code>is_live=false</code>），带发布机构、来源、有效期、适用范围与 caveat；过期汇率触发提醒与人工确认；市场评分 5 因素逐项可解释，Step 10 再加五维雷达。</p><div class="chips"><span class="chip">90 / A</span><span class="chip">5 因素</span><span class="chip">五维雷达</span></div></div>
+      <div class="card"><div class="num">02 / AGENT TRACE</div><h3>协作闭环</h3><p>5 个 Agent / 7 次真实执行；每次任务都有输入引用 → 输出引用、工具调用与真实毫秒耗时；正常 B 仍 33 事件 / 10 工具 / 1 驳回 / 2 轮复核。Step 10 新增拓扑与真实事件回放。</p><div class="chips"><span class="chip">RunTrace</span><span class="chip">拓扑回放</span><span class="chip">点击深读</span></div></div>
+      <div class="card"><div class="num">03 / APPROVAL</div><h3>风险控制闭环</h3><p>6 项阻断审批：合规 / 税费 / 数据时效 / 付款 / 发布 / 邮件；未批 <code>409</code>；全批 <code>200</code> 只做本地放行，<code>external_publish=false</code>，不连接外部平台。</p><div class="chips"><span class="chip">审批留痕</span><span class="chip">本地放行</span></div></div>
+      <div class="card"><div class="num">04 / MEMORY</div><h3>商业记忆闭环</h3><p>每条记忆说明“本轮为什么引用”；可追溯来源、可信状态与有效期；支持编辑、归档；删除必须人工审批，通过后才真正删除。Step 10 仍是同一条账本。</p><div class="chips"><span class="chip">why_referenced</span><span class="chip">删除审批</span></div></div>
+    </div>
+    <p class="lead" style="margin-top:20px;max-width:960px">Step 10 在四条闭环之上，新增一层<b>决策与交付</b>：多国 PK 把选择摆上桌，动态沙盘把风险压出来，v3 重扫把“人工改完”重新纳入同一道规则门禁，拓扑回放让协作过程可检查，执行档案包把一次运行变成可带走的交付物。</p>
+  </div>
+</section>
+
+<section class="sec cream2" id="innovation">
+  <div class="wrap">
+    <div class="kicker">STEP 10 / CORE INNOVATION</div>
+    <h2 class="h2">先比较，再压测；改一句，就重扫；<br><em>每一步，都可回放、可交付</em></h2>
+    <p class="lead">所有新增能力都接在原有五页与同一份运行状态上；原有 10 个测试套件保持 PASS，正常 B 场景事件 / 工具 / 驳回 / 复核口径不变。</p>
+    <div class="grid3">
+      <div class="card"><div class="num">01 / MULTI-MARKET PK <span class="newbadge">NEW</span></div><h3>多国首单 PK 台</h3><p>2–5 国横向比较：五维预检评分、规则密度、计费重、EXW / FOB / CIF / 到门参考（原币 + CNY）、净利率与数据新鲜度；SVG 评分条与推荐排序；「设为当前主市场」一键回填。预检口径，不冒充市场调研。</p><div class="chips"><span class="chip">2–5 国</span><span class="chip">原币 + CNY</span><span class="chip">一键回填</span></div></div>
+      <div class="card"><div class="num">02 / STRESS SANDBOX <span class="newbadge">NEW</span></div><h3>利润-汇率-运费-成本-账期沙盘</h3><p>汇率 ±10%、运费 ±30%、成本 ±15%、账期 0–90 天、数量 100/500/1000 档。实时给出净利率、单件净利、相对基准 pp、18% 底线 <code>low_margin_quote</code> 预警与成本结构堆叠条；情景模拟 · 非正式报价，不回写正式报价。</p><div class="chips"><span class="chip">18% 底线</span><span class="chip">压力测试</span><span class="chip">重置基准</span></div></div>
+      <div class="card"><div class="num">03 / V3 RESCAN <span class="newbadge">NEW</span></div><h3>v3 人工修订实时重扫 + 差异对照</h3><p>改完 Hero / CTA 后真实调用后端：9 类宣称规则 + 平台红线 + 必填披露逐项重查。违规逐条给出命中片段、规则代码、等级、官方证据 ID、原因与修复建议；v1 / v2 / v3 关键文案一表对照。规则通过仍须人工审批。</p><div class="chips"><span class="chip">红 / 绿报告</span><span class="chip">证据 ID</span><span class="chip">v1–v3 对照</span></div></div>
+      <div class="card"><div class="num">04 / TOPOLOGY &amp; REPLAY <span class="newbadge">NEW</span></div><h3>Agent 协作拓扑 + 本轮事件回放</h3><p>5 个 Agent、6 条真实数据边，含 <em>本地化 v1 → 合规批判官 ↺ 驳回回环 → 本地化 v2</em> 与记忆反馈。点击节点打开 Agent 详情；播放 / 暂停 / 单步 / 1x–2x / 重置，高亮真实事件；尊重 reduced-motion。</p><div class="chips"><span class="chip">5 节点</span><span class="chip">6 条边</span><span class="chip">真实回放</span></div></div>
+      <div class="card"><div class="num">05 / EVIDENCE RADAR <span class="newbadge">NEW</span></div><h3>五维证据雷达 + 评分因素条</h3><p>价格 25 / 合规 20 / 证据 20 / 市场 15 / 平台 20。SVG 雷达与可解释因素条使用同一份评分数据，一眼看到短板；B 场景 90.0 / A，短板：合规可满足性 12/20。</p><div class="chips"><span class="chip">同源数据</span><span class="chip">短板可见</span></div></div>
+      <div class="card"><div class="num">06 / SLOTS &amp; BUNDLE <span class="newbadge">NEW</span></div><h3>核验槽位 + 首单执行档案 ZIP</h3><p>资料上传可关联 FCC Part 15 / 宠物接触材料 / Prop 65 / WEEE / GPSR 等槽位；风险中心提示“已关联待人工核验文件 X 份（上传不等于认证通过）”。一键导出 9 文件 ZIP：市场雷达、landing v2、营销包、报价单、合规证据、审批审计、记忆洞察、README、manifest。</p><div class="chips"><span class="chip">持久化</span><span class="chip">缺省如实</span><span class="chip">重启可下载</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cream" id="pages">
+  <div class="wrap">
+    <div class="kicker">REAL SCREENS / 实机截图 · Step 10</div>
+    <h2 class="h2">同一套深墨绿黑金 × 奶油纸感，<br>把新增能力放进真实工作流</h2>
+    <p class="lead">以下全部是本轮重新截取的 Step 10 实机画面（运行 B 场景、无测试 Toast、无旧命名）。截图 78–87；演示 PDF 中还包含 14 页完整叙事与验收边界。</p>
+    <div class="gallery">
+      <div class="shot"><img src="screenshots/84-step10-topology-card.png" alt="Step 10 Agent 协作拓扑与本轮事件回放实机" loading="lazy"><div class="sc"><b>拓扑 + 回放</b> · 5 节点 / 6 条真实边；v1 → 合规 ↺ v2；播放 / 单步 / 1x–2x</div></div>
+      <div class="shot"><img src="screenshots/85-step10-pk-card.png" alt="Step 10 多国首单 PK 台实机：评分条与横向决策矩阵" loading="lazy"><div class="sc"><b>多国首单 PK 台</b> · 评分条 + EXW / FOB / CIF / 到门 + 净利率 + 时效</div></div>
+      <div class="shot"><img src="screenshots/86-step10-sandbox-card.png" alt="Step 10 动态利润沙盘实机：FX -10%、运费 +30%、成本 +15%、账期 90 天" loading="lazy"><div class="sc"><b>动态沙盘压力情景</b> · 组合压力 → 2.8% 净利率 → 跌破 18% 底线预警</div></div>
+      <div class="shot"><img src="screenshots/87-step10-rescan-card.png" alt="Step 10 v3 实时合规重扫实机：违规命中、证据 ID、修复建议与三版对比" loading="lazy"><div class="sc"><b>v3 实时重扫</b> · 100% FDA Approved → 2 宣称 + 2 平台红线；修复后绿标通过</div></div>
+      <div class="shot"><img src="screenshots/79-step10-evidence-radar.png" alt="Step 10 证据库五维雷达实机" loading="lazy"><div class="sc"><b>证据库 / 五维雷达</b> · 90.0 / A；价格 25 · 合规 12 · 证据 18 · 市场 15 · 平台 20</div></div>
+      <div class="shot"><img src="screenshots/82-step10-market-pk.png" alt="Step 10 多国 PK 四国比较实机" loading="lazy"><div class="sc"><b>四国预检</b> · 日本 84.4 / 美国 84.0 / 英国 82.8 / 德国 80.8；规则与时效同表</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="demo">
+  <div class="wrap">
+    <div class="kicker">BOARDS &amp; SHOWCASE / 展板与作品演示</div>
+    <h2 class="h2">三张 16:9 展板，<br>一页讲清定位、架构与边界</h2>
+    <p class="lead">每张 1920×1080（JPG quality 92）；另有 1920×3292 合并长图，适合打印 / 评审投屏。所有展板使用新截图，无测试 Toast、无旧命名、无个人身份信息。</p>
+    <div class="boardgrid">
+      <a href="boards/board-01.jpg"><img src="boards/board-01.jpg" alt="展板 01：定位、痛点与四条闭环" loading="lazy"><div class="bc">01 / 定位与四条闭环 · 1920×1080 · JPG</div></a>
+      <a href="boards/board-02.jpg"><img src="boards/board-02.jpg" alt="展板 02：五 Agent 架构、拓扑回放、PK、沙盘、v3 重扫" loading="lazy"><div class="bc">02 / 架构与核心创新 · 1920×1080 · JPG</div></a>
+      <a href="boards/board-03.jpg"><img src="boards/board-03.jpg" alt="展板 03：验收结果与诚实边界" loading="lazy"><div class="bc">03 / 验收与诚实边界 · 1920×1080 · JPG</div></a>
+    </div>
+    <div class="btns" style="margin-top:18px">
+      <a class="btn primary" href="media/融境智航_Step10_作品演示.pdf">打开 14 页作品演示 PDF →</a>
+      <a class="btn" href="boards/boards-merged.jpg">查看合并长图</a>
+      <a class="btn" href="https://github.com/chloekly303-afk/rongjing-agent-step10/releases/latest">下载完整发布包（约 58 MB）</a>
+    </div>
+    <div class="previews four">
+      <a href="media/融境智航_Step10_作品演示.pdf"><img src="preview/preview_01.png" alt="Step 10 演示 PDF 第 1 页：封面" loading="lazy"></a>
+      <a href="media/融境智航_Step10_作品演示.pdf"><img src="preview/preview_12.png" alt="Step 10 演示 PDF 第 12 页：多国 PK 与动态沙盘" loading="lazy"></a>
+      <a href="media/融境智航_Step10_作品演示.pdf"><img src="preview/preview_13.png" alt="Step 10 演示 PDF 第 13 页：v3 重扫、拓扑回放与雷达" loading="lazy"></a>
+      <a href="media/融境智航_Step10_作品演示.pdf"><img src="preview/preview_14.png" alt="Step 10 演示 PDF 第 14 页：验收结果与边界" loading="lazy"></a>
+    </div>
+    <p class="lead" style="margin-top:16px">作品演示 PDF 共 14 页、16:9；前 11 页保留 Step 9 基线界面，12–13 页为 Step 10 新增模块，14 页为真实验收与 NOT RUN 边界。</p>
+  </div>
+</section>
+
+<section class="sec cream2" id="proof">
+  <div class="wrap">
+    <div class="kicker">PROOF / 真实验收与透明边界</div>
+    <h2 class="h2">可以复跑的结果，<em>才叫结果</em></h2>
+    <div class="proof">
+      <div>
+        <div class="big">12 <small>PASS</small></div>
+        <div style="font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;margin:4px 0 8px">0 FAIL / 0 NOT RUN · 12 个测试套件 · 849 项检查</div>
+        <div class="vrow"><span>Step 10 后端 · 重扫 / PK / 沙盘 / 槽位 / 档案包 / 持久化</span><b>65 / 65</b></div>
+        <div class="vrow"><span>Step 10 浏览器 · 拓扑回放 / PK / 沙盘 / 重扫 / 雷达 / Toast / 响应式</span><b>42 / 42</b></div>
+        <div class="vrow"><span>Step 9 基线：后端 83 / 83 · 浏览器 47 / 47</span><b>PASS</b></div>
+        <div class="vrow"><span>历史回归：Step 2 / 4 / 5 / 6 · UI 多页面 / 5 / 6 / 3</span><b>113 / 182 / 125 / 45 · 68 / 36 / 26 / 17</b></div>
+        <div class="vrow"><span>ZIP · 文本 + 二进制隐私扫描</span><b>0 命中</b></div>
+        <div class="notrun"><b>NOT RUN（不冒充通过）：</b>Docker 实机 build / run · 真实 LLM API 调用（未配置 Key）· 完整交互后端的公网部署 · 真实汇率 / 物流 / 关税 / 认证数据源 · 外部建站 / 广告 / SMTP / CRM 平台接入。当前默认高保真沙箱；全部证据 <code>is_live=false</code>；审批只做本地放行；v3 可重扫但规则通过仍须人工审批。本页为 GitHub Pages 静态展示，不能运行 FastAPI 后端。</div>
+        <p style="font-size:10px;line-height:1.65;color:#7a867d;margin-top:10px">验收记录：<code>ACCEPTANCE.md</code> · 升级说明：<code>Step10_升级说明.md</code> · ZIP 校验：<code>ZIP_VERIFICATION_STEP10.md</code> · 详细数据：<code>docs/acceptance_step10.json</code>（在完整发布包内）</p>
+      </div>
+      <div>
+        <div class="links">
+          <a class="link" href="media/融境智航_Step10_作品演示.pdf"><b>作品演示 PDF →</b><span>14 页 16:9 · 10.9 MB · 适合投屏 / 评审</span></a>
+          <a class="link" href="boards/boards-merged.jpg"><b>三张展板合并长图 →</b><span>1920×3292 JPG · 打印 / 评审 · 单张在 boards/</span></a>
+          <a class="link" href="ACCEPTANCE.md"><b>真实验收报告 →</b><span>12 PASS / 0 FAIL / 0 NOT RUN · 849 项检查</span></a>
+          <a class="link" href="ZIP_VERIFICATION_STEP10.md"><b>发布包校验 →</b><span>CRC · 解压冒烟 · 隐私扫描 0 命中 · SHA-256</span></a>
+          <a class="link" href="Step10_升级说明.md"><b>Step 10 升级说明 →</b><span>7 个 P0 修复 · 6 项创新 · 边界与未验证项</span></a>
+          <a class="link" href="https://github.com/chloekly303-afk/rongjing-agent-step10/releases/latest"><b>完整发布包（GitHub Release）→</b><span>源码 / 测试 / 展板 / PDF / 视频分镜 · 约 58 MB</span></a>
+        </div>
+        <div style="margin-top:16px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.35)">
+          <div class="kicker" style="color:#9a6828">HONEST NOTE / 关于本页</div>
+          <p style="font-size:10.5px;line-height:1.7;color:#5e6b63;margin:5px 0 0">本页是 GitHub Pages 静态展示：可浏览作品介绍、实机截图、展板、演示 PDF 与验收材料。完整交互版需要本地启动 FastAPI 后端或独立服务器；下载完整发布包后按 README 运行即可。源码与运行说明见 GitHub 仓库 / Release。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="note">
+      <b>融境智航 · 全球跨境 OPC 智能决策与执行平台</b>
+      <p>Step 10 · 作品展示页 · 2026.12 · 证据 / 协作 / 风险审批 / 商业记忆四条闭环 + 可推演、可重扫、可回放、可交付<br>五页工作台 · 五个 Agent · 一套可审计的账本 · 全部界面来自真实运行截图</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="toplink" href="#top">回到顶部 ↑</a><a class="toplink" id="repoLink2" href="https://github.com/chloekly303-afk/rongjing-agent-step10" hidden>GitHub 仓库 ↗</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  try {
+    var host = location.hostname;
+    var m = host.match(/^([a-z0-9-]+)\.github\.io$/i);
+    var repo = location.pathname.split('/').filter(Boolean)[0] || '';
+    if (m && repo) {
+      var url = 'https://github.com/' + m[1] + '/' + repo;
+      ['repoLink','repoLink2'].forEach(function(id){ var el = document.getElementById(id); if (el) { el.href = url; el.hidden = false; } });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
